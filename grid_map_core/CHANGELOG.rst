@@ -2,6 +2,9 @@
 Changelog for package grid_map_core
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+
 2.5.0 (2026-11-15)
 ------------------
 * test(grid_map_core): remove unused variables in SubmapIteratorTest (`#559 <https://github.com/ANYbotics/grid_map/issues/559>`_)

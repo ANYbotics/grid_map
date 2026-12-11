@@ -2,6 +2,9 @@
 Changelog for package grid_map_cmake_helpers
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+
 2.5.0 (2026-11-15)
 ------------------
 
