@@ -7,8 +7,8 @@ unreleased (2021-06-24)
 * Replaced pcl_ros dependency with PCL
 * Contributors: Matthew Young (Trimble Inc) 
 
-Forthcoming
------------
+2.5.1 (2026-12-11)
+------------------
 
 2.5.0 (2026-11-15)
 ------------------

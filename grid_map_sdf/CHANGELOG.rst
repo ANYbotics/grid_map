@@ -2,8 +2,8 @@
 Changelog for package grid_map_sdf
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.5.1 (2026-12-11)
+------------------
 * fix(grid_map_sdf): add the GPL-2.0-or-later license tag (`#562 <https://github.com/ANYbotics/grid_map/issues/562>`_)
 * Contributors: Daisuke Nishimatsu
 
