@@ -18,7 +18,7 @@
         output="screen" 
         launch-prefix="$(arg prefix)">
     <rosparam file="$(arg configFilePath_)" />
-    <param name="configFilePath_"        type="string" value="$(arg configFilePath_)" />
+    <param name="config_file_path"       type="string" value="$(arg configFilePath_)" />
     <param name="folder_path"             type="string" value="$(arg folder_path)" />
     <param name="pcd_filename"            type="string" value="$(arg pcd_filename)" />
     <param name="map_rosbag_topic"        type="string" value="$(arg map_rosbag_topic)" />
