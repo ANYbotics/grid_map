@@ -99,6 +99,7 @@ if(BUILD_TESTING)
 
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread")
   ament_add_gtest(${PROJECT_NAME}-test
+    test/PnmFileTest.cpp
     test/SignedDistanceFieldTest.cpp
     test/test_grid_map_sdf.cpp)
 
