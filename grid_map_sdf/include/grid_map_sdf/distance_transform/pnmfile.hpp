@@ -36,7 +36,7 @@ const int16_t BUF_SIZE = 256;
 
 class pnm_error {};
 
-static void read_packed(unsigned char * data, int size, std::ifstream & f)
+static inline void read_packed(unsigned char * data, int size, std::ifstream & f)
 {
   unsigned char c = 0;
 
@@ -51,7 +51,7 @@ static void read_packed(unsigned char * data, int size, std::ifstream & f)
   }
 }
 
-static void write_packed(unsigned char * data, int size, std::ofstream & f)
+static inline void write_packed(unsigned char * data, int size, std::ofstream & f)
 {
   unsigned char c = 0;
 
@@ -68,7 +68,7 @@ static void write_packed(unsigned char * data, int size, std::ofstream & f)
 }
 
 /* read PNM field, skipping comments */
-static void pnm_read(std::ifstream & file, char * buf)
+static inline void pnm_read(std::ifstream & file, char * buf)
 {
   char doc[BUF_SIZE];
   char c;
@@ -85,7 +85,7 @@ static void pnm_read(std::ifstream & file, char * buf)
   file.ignore();
 }
 
-static image<uchar> * loadPBM(const char * name)
+static inline image<uchar> * loadPBM(const char * name)
 {
   char buf[BUF_SIZE];
 
@@ -110,7 +110,7 @@ static image<uchar> * loadPBM(const char * name)
   return im;
 }
 
-static void savePBM(image<uchar> * im, const char * name)
+static inline void savePBM(image<uchar> * im, const char * name)
 {
   int width = im->width();
   int height = im->height();
@@ -122,7 +122,7 @@ static void savePBM(image<uchar> * im, const char * name)
   }
 }
 
-static image<uchar> * loadPGM(const char * name)
+static inline image<uchar> * loadPGM(const char * name)
 {
   char buf[BUF_SIZE];
 
@@ -145,24 +145,24 @@ static image<uchar> * loadPGM(const char * name)
 
   /* read data */
   image<uchar> * im = new image<uchar>(width, height);
-  file.read(static_cast<char *>(imPtr(im, 0, 0)), width * height * sizeof(uchar));
+  file.read(reinterpret_cast<char *>(imPtr(im, 0, 0)), width * height * sizeof(uchar));
 
   return im;
 }
 
-static void savePGM(image<uchar> * im, const char * name)
+static inline void savePGM(image<uchar> * im, const char * name)
 {
   int width = im->width();
   int height = im->height();
   std::ofstream file(name, std::ios::out | std::ios::binary);
 
   file << "P5\n" << width << " " << height << "\n" << UCHAR_MAX << "\n";
-  file.write(static_cast<char *>(imPtr(im, 0, 0)), width * height * sizeof(uchar));
+  file.write(reinterpret_cast<char *>(imPtr(im, 0, 0)), width * height * sizeof(uchar));
 }
 
-static image<rgb> * loadPPM(const char * name)
+static inline image<rgb> * loadPPM(const char * name)
 {
-  char buf[BUF_SIZE], doc[BUF_SIZE];
+  char buf[BUF_SIZE];
 
   /* read header */
   std::ifstream file(name, std::ios::in | std::ios::binary);
@@ -183,19 +183,19 @@ static image<rgb> * loadPPM(const char * name)
 
   /* read data */
   image<rgb> * im = new image<rgb>(width, height);
-  file.read(static_cast<char *>(imPtr(im, 0, 0)), width * height * sizeof(rgb));
+  file.read(reinterpret_cast<char *>(imPtr(im, 0, 0)), width * height * sizeof(rgb));
 
   return im;
 }
 
-static void savePPM(image<rgb> * im, const char * name)
+static inline void savePPM(image<rgb> * im, const char * name)
 {
   int width = im->width();
   int height = im->height();
   std::ofstream file(name, std::ios::out | std::ios::binary);
 
   file << "P6\n" << width << " " << height << "\n" << UCHAR_MAX << "\n";
-  file.write(static_cast<char *>(imPtr(im, 0, 0)), width * height * sizeof(rgb));
+  file.write(reinterpret_cast<char *>(imPtr(im, 0, 0)), width * height * sizeof(rgb));
 }
 
 template<class T>
@@ -217,7 +217,7 @@ void load_image(image<T> ** im, const char * name)
 
   /* read data */
   *im = new image<T>(width, height);
-  file.read(static_cast<char *>(imPtr(*im, 0, 0)), width * height * sizeof(T));
+  file.read(reinterpret_cast<char *>(imPtr((*im), 0, 0)), width * height * sizeof(T));
 }
 
 template<class T>
@@ -228,7 +228,7 @@ void save_image(image<T> * im, const char * name)
   std::ofstream file(name, std::ios::out | std::ios::binary);
 
   file << "VLIB\n" << width << " " << height << "\n";
-  file.write(static_cast<char *>(imPtr(im, 0, 0)), width * height * sizeof(T));
+  file.write(reinterpret_cast<char *>(imPtr(im, 0, 0)), width * height * sizeof(T));
 }
 
 }  // namespace distance_transform
