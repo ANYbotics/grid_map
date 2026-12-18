@@ -93,5 +93,10 @@ endif()
 
 ament_export_include_directories(include)
 ament_export_dependencies(${dependencies})
-ament_export_libraries(${PROJECT_NAME})
+
+# Make the loader's private shared library available when sourcing local_setup.
+if(NOT WIN32)
+  ament_environment_hooks("${ament_cmake_package_templates_ENVIRONMENT_HOOK_LIBRARY_PATH}")
+endif()
+
 ament_package()
