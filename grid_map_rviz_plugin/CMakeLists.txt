@@ -151,6 +151,8 @@ ament_export_include_directories(include)
 ament_export_targets(${PROJECT_NAME} HAS_LIBRARY_TARGET)
 ament_export_dependencies(
   ${QT_PACKAGE}
+  grid_map_msgs
+  grid_map_ros
   rviz_common
   geometry_msgs
   nav_msgs
