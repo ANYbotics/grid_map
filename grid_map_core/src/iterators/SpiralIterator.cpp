@@ -55,8 +55,10 @@ SpiralIterator & SpiralIterator::operator=(const SpiralIterator & other)
 
 bool SpiralIterator::operator!=(const SpiralIterator & other) const
 {
-  (void)(other);  // other parameter unused, should be removed when used.
-  return (pointsRing_.back() != pointsRing_.back()).any();
+  if (pointsRing_.empty() || other.pointsRing_.empty()) {
+    return pointsRing_.empty() != other.pointsRing_.empty();
+  }
+  return (pointsRing_.back() != other.pointsRing_.back()).any();
 }
 
 const Eigen::Array2i & SpiralIterator::operator*() const
